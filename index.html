@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collins Nwaoyo — Senior Product Designer</title>
+<meta name="description" content="Collins Nwaoyo is a Senior Product Designer who brings clarity to messy, complicated problems.">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #0a0a0a;
+    --ink-soft: rgba(10, 10, 10, 0.55);
+    --line: rgba(10, 10, 10, 0.12);
+    --line-strong: rgba(10, 10, 10, 0.85);
+    --grid-line: 10, 10, 10;
+    --display: 'Clash Display', sans-serif;
+    --body: 'Satoshi', sans-serif;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.dark {
+    --bg: #0a0a0a;
+    --ink: #f5f5f2;
+    --ink-soft: rgba(245, 245, 242, 0.55);
+    --line: rgba(245, 245, 242, 0.14);
+    --line-strong: rgba(245, 245, 242, 0.9);
+    --grid-line: 245, 245, 242;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.5s var(--ease-out), color 0.5s var(--ease-out);
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--ink); color: var(--bg); }
+
+  /* ---------- Living background ---------- */
+  #field {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .haze {
+    position: fixed;
+    inset: -40%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 50% at 30% 35%, rgba(var(--grid-line), 0.035), transparent 70%),
+      radial-gradient(ellipse 50% 60% at 75% 70%, rgba(var(--grid-line), 0.028), transparent 70%);
+    animation: haze-pan 90s linear infinite;
+  }
+
+  @keyframes haze-pan {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  main { position: relative; }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 2.5rem;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease;
+  }
+  .topbar.scrolled {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom-color: rgba(0, 0, 0, 0.06);
+  }
+  html.dark .topbar.scrolled {
+    background: rgba(10, 10, 10, 0.96);
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+  }
+
+  .wordmark {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .topbar nav {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .topbar nav a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-soft);
+    transition: color 0.25s;
+  }
+  .topbar nav a:hover { color: var(--ink); }
+
+  #mode-toggle {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+  }
+  #mode-toggle:hover { background: var(--ink); color: var(--bg); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 7rem 2.5rem 3rem;
+    overflow: hidden;
+  }
+
+  .hero > :not(.hero-portrait) { position: relative; z-index: 1; }
+
+  /* Portrait — full hero height, bleeds off the right viewport edge, behind text */
+  .hero-portrait {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    pointer-events: none;
+    opacity: 0;
+    animation: rise 1s var(--ease-out) 0.5s forwards;
+  }
+  .hero-portrait img {
+    height: 100%;
+    width: auto;
+    display: block;
+    filter: grayscale(1) contrast(1.05);
+  }
+
+  .hero-role {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    opacity: 0;
+    animation: rise 0.9s var(--ease-out) 0.15s forwards;
+  }
+
+  .hero-role::before {
+    content: '';
+    width: 3rem;
+    height: 1px;
+    background: var(--ink);
+  }
+
+  .hero-name {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(3rem, 10vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    color: #fff;
+    mix-blend-mode: exclusion;
+  }
+
+  .hero-name .row {
+    display: block;
+    overflow: hidden;
+  }
+  .hero-name .row > span {
+    display: block;
+    transform: translateY(110%);
+    animation: lift 1s var(--ease-out) forwards;
+  }
+  .hero-name .row:nth-child(1) > span { animation-delay: 0.25s; }
+  .hero-name .row:nth-child(2) > span { animation-delay: 0.38s; }
+
+  .hero-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--line-strong);
+    opacity: 0;
+    animation: rise 0.9s var(--ease-out) 0.7s forwards;
+  }
+
+  .hero-statement {
+    max-width: 34rem;
+    font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+    line-height: 1.45;
+    font-weight: 500;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: var(--body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    background: var(--bg);
+    padding: 0.65em 1.4em;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+    align-self: flex-end;
+  }
+  .hero-cta:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes lift {
+    to { transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .haze { animation: none; }
+    .hero-role, .hero-foot, .hero-portrait { animation: none !important; opacity: 1; }
+    .hero-name .row > span { animation: none; transform: none; }
+  }
+
+  /* ================= Sections below the hero ================= */
+
+  .section {
+    position: relative;
+    padding: clamp(5rem, 11vh, 8.5rem) 2.5rem;
+  }
+
+  .eyebrow {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 2.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 3rem;
+    height: 1px;
+    background: var(--ink);
+  }
+
+  /* Scroll reveal — deliberate, single rise per block */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Section 2: Punchy summary ---------- */
+  .summary-text {
+    font-family: var(--display);
+    max-width: 45rem;
+    margin: 0 auto;
+    text-align: center;
+    line-height: 1.18;
+  }
+  .summary-text .entry-line {
+    display: block;
+    font-weight: 400;
+    font-size: 1.25rem;
+    letter-spacing: 0;
+    margin-bottom: 1.75rem;
+  }
+  .summary-text .problem {
+    display: block;
+    font-weight: 700;
+    font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .mark {
+    background: oklch(92% 0.08 90 / 0.45);
+    padding: 0.05em 0.25em;
+    border-radius: 3px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    white-space: nowrap;
+  }
+
+  /* ---------- Section 3: Featured work ---------- */
+  .work-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2.2rem, 5.5vw, 4.8rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .see-all {
+    flex: 0 0 auto;
+    display: inline-block;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.6rem;
+    transition: background 0.25s, color 0.25s;
+  }
+  .see-all:hover { background: var(--ink); color: var(--bg); }
+
+  .carousel {
+    overflow-x: auto;
+    scrollbar-width: none;
+    cursor: grab;
+    margin: 0 -2.5rem;
+    padding: 0.5rem 2.5rem 1.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .carousel::-webkit-scrollbar { display: none; }
+  .carousel.dragging { cursor: grabbing; }
+  .carousel.dragging .card { pointer-events: none; }
+
+  .track {
+    display: flex;
+    gap: 1.6rem;
+    width: max-content;
+  }
+
+  .card {
+    width: clamp(240px, 23vw, 320px);
+    flex: 0 0 auto;
+    border: 1px solid var(--line-strong);
+    padding: 1.2rem;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+    user-select: none;
+  }
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px -18px rgba(var(--grid-line), 0.35);
+  }
+
+  .card-title {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.08rem;
+    line-height: 1.25;
+    min-height: 4em;
+  }
+
+  .card-img {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: rgba(var(--grid-line), 0.08);
+    overflow: hidden;
+  }
+  .card-img img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  @media (hover: hover) {
+    .card-img img {
+      filter: grayscale(100%);
+      transition: filter 0.5s ease;
+    }
+    .card:hover .card-img img {
+      filter: grayscale(0%);
+    }
+  }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Section 4: Skills ---------- */
+  .skills-flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 70rem;
+  }
+  .skill-tag {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.15rem, 2.4vw, 2rem);
+    line-height: 1;
+    border: 1px solid var(--line-strong);
+    padding: 1rem 1.8rem;
+    transition: background 0.3s, color 0.3s;
+  }
+  .skill-tag:hover { background: var(--ink); color: var(--bg); }
+
+  /* ---------- Section 5: Writing ---------- */
+  .writing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem) clamp(2.5rem, 6vw, 6rem);
+  }
+  .wcard {
+    position: relative;
+    background: var(--bg);
+    border: 1px solid var(--ink);
+    padding: clamp(1.8rem, 3vw, 2.8rem);
+    min-height: 20rem;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  }
+  .wcard:hover {
+    transform: translateY(-4px);
+    /* inset shadow doubles the 1px border to a visual 2px without layout shift */
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  .wcard .cta {
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+  }
+  .wcard:hover .cta { opacity: 1; }
+  .wcard h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.35rem, 2.2vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+  }
+  .wcard p {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 36rem;
+  }
+
+  /* Writing modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .modal-overlay.visible { opacity: 1; }
+  .modal {
+    position: relative;
+    background: var(--bg);
+    color: var(--ink);
+    width: min(46rem, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: clamp(2rem, 5vw, 3.5rem);
+  }
+  .modal-close {
+    position: absolute;
+    top: 1.1rem;
+    right: 1.1rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+  }
+  .modal-close:hover { background: var(--ink); color: var(--bg); }
+  .modal h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+    max-width: 56ch;
+    padding-right: 2.5rem;
+  }
+  .modal p {
+    font-size: 1rem;
+    line-height: 1.75;
+    max-width: 62ch;
+    margin-bottom: 1.1rem;
+  }
+  .modal p.break { margin: 1.65rem 0; }
+  .modal p:last-child { margin-bottom: 0; }
+
+  /* Project modal */
+  .project-modal { width: min(56rem, 100%); }
+  .project-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 1.6rem;
+  }
+  .project-meta-row {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .project-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-right: 2rem;
+    margin-right: 2rem;
+    border-right: 1px solid var(--line);
+  }
+  .project-meta-item:last-child {
+    border-right: none;
+    padding-right: 0;
+    margin-right: 0;
+  }
+  .project-meta-label {
+    font-family: var(--body);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .project-meta-value {
+    font-family: var(--body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  a.project-meta-value {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  a.project-meta-value:hover { opacity: 0.65; }
+
+  /* Project case study body */
+  .project-body {
+    margin-top: 2.5rem;
+    font-family: var(--body);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+  .project-body h2 {
+    font-family: var(--display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 2.5rem 0 0.6rem;
+  }
+  .project-body h3 {
+    font-family: var(--body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 1.5rem 0 0.35rem;
+  }
+  .project-body p { margin: 0 0 1rem; }
+  .project-body ul { padding-left: 1.4em; margin: 0 0 1rem; }
+  .project-body li { margin-bottom: 0.35em; }
+  .project-screen {
+    display: block;
+    width: 100%;
+    border-radius: 4px;
+    margin: 1.75rem 0;
+    background: rgba(128,128,128,0.06);
+    min-height: 120px;
+  }
+  .screen-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin: 1.75rem 0;
+  }
+  .screen-row .project-screen {
+    margin: 0;
+    min-height: 80px;
+  }
+  .screen-2col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin: 1.75rem 0;
+  }
+  .screen-2col .project-screen {
+    margin: 0;
+    min-height: 80px;
+    object-fit: cover;
+  }
+  .callout {
+    margin: 1.75rem 0;
+    padding: 1.2rem 1.5rem;
+    border-left: 3px solid var(--ink);
+    background: oklch(92% 0.04 60 / 0.12);
+    font-family: var(--display);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 600;
+    font-style: normal;
+    line-height: 1.4;
+    color: var(--ink);
+    quotes: none;
+  }
+
+  /* ---------- Section 6: Get in touch ---------- */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .contact-aside {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    line-height: 2.4;
+  }
+  .contact-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2.8rem, 8.5vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 1.6rem;
+  }
+  .contact-sub {
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    color: var(--ink-soft);
+    margin-bottom: 3rem;
+    max-width: 32rem;
+  }
+  .contact-link {
+    position: relative;
+    display: inline-block;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.3rem, 3.4vw, 3rem);
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 3px solid rgba(var(--grid-line), 0.25);
+    padding-bottom: 0.3rem;
+    transition: background 0.15s, color 0.15s;
+  }
+  .contact-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 3px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease-out;
+  }
+  .contact-link:hover::after { transform: scaleX(1); }
+  .contact-link.flash { background: var(--ink); color: var(--bg); }
+
+  /* ---------- Section 7: Footer ---------- */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 0 2.5rem;
+    padding: 1.8rem 0 2.2rem;
+    border-top: 1px solid var(--line-strong);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .footer .footer-name {
+    font-family: var(--display);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* ================= Micro-interactions ================= */
+
+  /* 1. Hero title — staggered word reveal */
+  .hero-name.words-ready .row { overflow: visible; }
+  .hero-name.words-ready .row > span { animation: none; transform: none; }
+  .hero-name .w {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: word-rise 0.55s ease-out forwards;
+    animation-delay: calc(0.15s + var(--i) * 80ms);
+  }
+  @keyframes word-rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 2. Summary — word-by-word scroll reveal */
+  .summary-text .w {
+    opacity: 0;
+    transition: opacity 0.4s ease-out;
+    transition-delay: calc(var(--i) * 40ms);
+  }
+  .summary-text.in .w { opacity: 1; }
+
+  /* 3. Custom cursor */
+  #cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 1px solid transparent;
+    pointer-events: none;
+    z-index: 999;
+    display: none;
+    transition: width 0.25s ease-out, height 0.25s ease-out,
+                background 0.25s ease-out, border-color 0.25s ease-out;
+  }
+  #cursor.on-card {
+    width: 40px;
+    height: 40px;
+    background: var(--bg);
+    border-color: var(--ink);
+  }
+  #cursor.on-link { width: 8px; height: 8px; }
+  @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    * { cursor: none !important; }
+    #cursor { display: block; }
+  }
+
+  /* 4. Nav link underline draw */
+  .topbar nav a { position: relative; }
+  .topbar nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease-out;
+  }
+  .topbar nav a:hover::after { transform: scaleX(1); }
+
+  /* 5. Card hover refinements */
+  .card-title { transition: transform 0.25s ease-out; }
+  .card:hover .card-title { transform: translateY(-3px); }
+  .card-meta { opacity: 0.4; transition: opacity 0.25s ease-out; }
+  .card:hover .card-meta { opacity: 1; }
+
+  /* 7. Contact heading — character-by-character reveal */
+  .contact-title .ch {
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+    transition-delay: calc(var(--i) * 30ms);
+  }
+  .contact-title.in .ch { opacity: 1; }
+
+  /* 8. Scroll progress indicator */
+  #progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: 9;
+    pointer-events: none;
+  }
+
+  /* 9. Universal section settle */
+  .sec-settle {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+  .sec-settle.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .hero-name .w, .summary-text .w, .contact-title .ch {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .sec-settle {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    .modal-overlay { transition: none; }
+  }
+
+  @media (max-width: 720px) {
+    .topbar { padding: 1.1rem 1.3rem; }
+    .topbar nav a:not(:last-child) { display: none; }
+    .hero { padding: 6rem 1.3rem 2rem; }
+    .hero-foot { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+
+    .section { padding: 4rem 1.3rem; }
+    .carousel { margin: 0 -1.3rem; padding: 0.5rem 1.3rem 1.5rem; }
+    .work-head { flex-direction: column; align-items: flex-start; gap: 1.4rem; }
+    .writing-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; align-items: start; }
+    .footer { margin: 0 1.3rem; flex-wrap: wrap; }
+
+    /* Portrait becomes the hero background; text flips to a contrasting color */
+    .hero-portrait {
+      top: 0; right: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-portrait::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5, 5, 5, 0.88) 30%, rgba(5, 5, 5, 0.55) 65%, rgba(5, 5, 5, 0.2));
+    }
+    .hero {
+      --ink: #f5f5f2;
+      --ink-soft: rgba(245, 245, 242, 0.65);
+      --line-strong: rgba(245, 245, 242, 0.9);
+      color: var(--ink);
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="field"></canvas>
+<div class="haze"></div>
+<div id="progress"></div>
+<div id="cursor"></div>
+
+<header class="topbar">
+  <a class="wordmark" href="#top">Collins Nwaoyo</a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#writing">Writing</a>
+    <a href="#contact">Contact</a>
+    <button id="mode-toggle" aria-label="Toggle dark mode">Dark</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero-portrait"><img src="assets/hero-photo.png" alt="Portrait of Collins Nwaoyo"></div>
+    <p class="hero-role">Senior Product Designer</p>
+    <h1 class="hero-name">
+      <span class="row"><span>Building Rules.</span></span>
+      <span class="row"><span>Felt as Experience.</span></span>
+    </h1>
+    <div class="hero-foot">
+      <p class="hero-statement">Designing systems that feel simple even when they aren't</p>
+      <a href="#work" class="hero-cta">View my work</a>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2: PUNCHY SUMMARY ============ -->
+  <section class="section" id="summary">
+    <p class="summary-text"><span class="entry-line">Almost a decade in betting, fintech, healthtech, SaaS, Ecommerce, logistics, IT, engineering, fashion, enterprise — across 8 countries.</span><span class="problem">The industries change. The problem doesn't: <span class="mark">defining the right solution for each user</span></span></p>
+  </section>
+
+  <!-- ============ SECTION 3: FEATURED WORK ============ -->
+  <section class="section" id="work">
+    <div class="work-head reveal">
+      <div>
+        <p class="eyebrow">Featured Work</p>
+        <h2 class="section-title">Selected Projects</h2>
+      </div>
+
+    </div>
+    <div class="carousel reveal" id="carousel">
+      <div class="track" id="track">
+        <article class="card" data-folder="financial-reporting" data-industry="Fintech" data-role="Product Designer">
+          <h3 class="card-title">Designing a Scalable Financial Reporting System</h3>
+          <div class="card-img"><img src="assets/projects/financial-reporting/cover.png" alt="Financial Reporting"></div>
+          <p class="card-meta"><span>Fintech</span></p>
+        </article>
+        <article class="card" data-folder="rental-platform" data-industry="Real Estate" data-role="Product Designer">
+          <h3 class="card-title">Building Lagos's First Community-Powered Rental Platform</h3>
+          <div class="card-img"><img src="assets/projects/rental-platform/cover.png" alt="Rental Platform"></div>
+          <p class="card-meta"><span>Real Estate</span></p>
+        </article>
+        <article class="card" data-folder="venture-identity" data-industry="Venture Capital" data-role="Brand Designer" data-url="https://alphagaps.com">
+          <h3 class="card-title">Shaping the Digital Identity of a Venture Platform</h3>
+          <div class="card-img"><img src="assets/projects/venture-identity/cover.png" alt="Venture Identity"></div>
+          <p class="card-meta"><span>Brand</span></p>
+        </article>
+        <article class="card" data-folder="biblematch" data-industry="Child Education" data-role="Brand Designer &amp; Illustrator" data-url="https://www.amazon.com/Bible-Match-Activity-Book-Oyedepo/dp/B099ZX9KZL">
+          <h3 class="card-title">Character Design &amp; Brand Identity for a Kids Faith Game: BibleMatch</h3>
+          <div class="card-img"><img src="assets/projects/biblematch/cover.png" alt="BibleMatch"></div>
+          <p class="card-meta"><span>Child Education</span></p>
+        </article>
+        <article class="card" data-folder="race-day" data-industry="Sports / Event" data-role="Product Designer">
+          <h3 class="card-title">Streamlining Race Day from Ticketing to Live Results</h3>
+          <div class="card-img"><img src="assets/projects/race-day/cover.png" alt="Race Day"></div>
+          <p class="card-meta"><span>Sports / Event</span></p>
+        </article>
+        <article class="card" data-folder="agency-rebrand" data-industry="Brand" data-role="Brand Designer">
+          <h3 class="card-title">Rebranding a Digital Transformation Agency for the AI Era</h3>
+          <div class="card-img"><img src="assets/projects/agency-rebrand/cover.png" alt="Agency Rebrand"></div>
+          <p class="card-meta"><span>Brand</span></p>
+        </article>
+        <article class="card" data-folder="employee-relocation" data-industry="Enterprise" data-role="Product Designer">
+          <h3 class="card-title">Unified Platform for Managing Employee Relocation at Scale</h3>
+          <div class="card-img"><img src="assets/projects/employee-relocation/cover.png" alt="Employee Relocation"></div>
+          <p class="card-meta"><span>Enterprise</span></p>
+        </article>
+        <article class="card" data-folder="ai-workbench" data-industry="AI Tools" data-role="Product Designer">
+          <h3 class="card-title">Building an AI Requirements Workbench for a Digital Agency</h3>
+          <div class="card-img"><img src="assets/projects/ai-workbench/cover.png" alt="AI Workbench"></div>
+          <p class="card-meta"><span>AI Tools</span></p>
+        </article>
+        <article class="card" data-folder="b2b-verification" data-industry="Fintech" data-role="Product Designer">
+          <h3 class="card-title">Redesigning Business Verification for a B2B Fintech Platform</h3>
+          <div class="card-img"><img src="assets/projects/b2b-verification/cover.png" alt="B2B Verification"></div>
+          <p class="card-meta"><span>Fintech</span></p>
+        </article>
+        <article class="card" data-folder="design-system" data-industry="SaaS" data-role="Design System Engineer">
+          <h3 class="card-title">Building a Multi-Brand Design System</h3>
+          <div class="card-img"><img src="assets/projects/design-system/cover.png" alt="Design System"></div>
+          <p class="card-meta"><span>SaaS</span></p>
+        </article>
+        <article class="card" data-folder="stradha" data-industry="Food Tech / AI" data-role="Product Designer, Product Operator">
+          <h3 class="card-title">Creating the Dining Experience That Starts Before You Walk In</h3>
+          <div class="card-img"><img src="assets/projects/stradha/cover.png" alt="Stradha"></div>
+          <p class="card-meta"><span>Food Tech / AI</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 4: SKILLS ============ -->
+  <section class="section" id="skills">
+    <p class="eyebrow reveal">Skills</p>
+    <div class="skills-flow reveal">
+      <span class="skill-tag">User experience (UI)</span>
+      <span class="skill-tag">Digital design</span>
+      <span class="skill-tag">Brand development</span>
+      <span class="skill-tag">Illustration</span>
+      <span class="skill-tag">Layout and print</span>
+      <span class="skill-tag">Research</span>
+      <span class="skill-tag">Motion &amp; interaction design</span>
+      <span class="skill-tag">Design strategy</span>
+      <span class="skill-tag">Sole product operator</span>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 5: WRITING ============ -->
+  <section class="section" id="writing">
+    <p class="eyebrow reveal">Writing</p>
+    <div class="writing-grid">
+      <article class="wcard" data-piece="piece-1">
+        <h3>Design is the discipline of installing rules.</h3>
+        <p>Most people, when they hear the word design, picture something visual. A colour palette. A logo. A screen that looks clean. That's understandable. It's the part you can point to. <span class="cta">...continue reading</span></p>
+      </article>
+      <article class="wcard" data-piece="piece-2">
+        <h3>The autopilot has always been there. The pilot still matters.</h3>
+        <p>Autopilot has been a feature of commercial aviation since the 1930s. It handles altitude, speed, heading, fuel management, and it does all of it with far less error than a human would over a long flight. <span class="cta">...continue reading</span></p>
+      </article>
+      <article class="wcard" data-piece="piece-3">
+        <h3>We stopped building cars and started polishing saddles.</h3>
+        <p>There's a difference between making something more convenient and making something more capable. The industry has spent the better part of a decade confusing the two. <span class="cta">...continue reading</span></p>
+      </article>
+      <article class="wcard" data-piece="piece-4">
+        <h3>Simple for who?</h3>
+        <p>We've been told, as designers, to keep it simple. It's practically a commandment. Clean interfaces. Less clutter. Remove what doesn't need to be there. <span class="cta">...continue reading</span></p>
+      </article>
+      <article class="wcard" data-piece="piece-5">
+        <h3>Handoff is not a moment. It's a process.</h3>
+        <p>There's a version of events that plays out in design teams everywhere. The work gets done. The presentation lands well. The room is energised. And then the questions start. <span class="cta">...continue reading</span></p>
+      </article>
+      <article class="wcard" data-piece="piece-6">
+        <h3>A design system is a contract, not a component library.</h3>
+        <p>When most teams talk about a design system, they're talking about a library. A set of reusable components, documented and organised, ready to be pulled into a design file or a codebase. That's part of it. <span class="cta">...continue reading</span></p>
+      </article>
+    </div>
+
+    <template id="piece-1">
+      <h3>Design is the discipline of installing rules.</h3>
+      <p>Most people, when they hear the word design, picture something visual. A colour palette. A logo. A screen that looks clean. That's understandable. It's the part you can point to.</p>
+      <p>But that's the output, not the work.</p>
+      <p>Every designer, regardless of what they design, is doing one thing: writing rules. Not visual rules specifically, though those exist too. Rules about how something gets used. How it behaves under pressure. What it allows, what it resists, where it draws the line.</p>
+      <p>An architect isn't arranging bricks. They're deciding how people will move through a space, where light falls, which rooms feel private, which ones invite gathering. Those decisions are rules. The building is just what the rules look like when they're finished.</p>
+      <p>Product design works the same way. When I design an ecommerce card, with its image, product name, price, and the spacing between them, I'm not making an aesthetic choice. I'm making a structural one. I'm deciding what the user sees first, what context they need before they can make a decision, how much information is too much.</p>
+      <p class="break">That is a rule. It just happens to be rendered in pixels.</p>
+      <p>The distinction matters because it changes how you evaluate work. A beautiful interface with bad rules is a disaster waiting to happen. A plain interface with good rules is something people use for years without thinking about it.</p>
+      <p>That's actually the goal.</p>
+      <p>Good design disappears. It doesn't call attention to itself, because it doesn't need to. This is also why design is different from art. Art is expression, the artist's internal world made external. There's no wrong answer. Design has constraints, users, consequences. A painting can confuse you and still be brilliant. A product that confuses you has failed, regardless of how it looks.</p>
+      <blockquote class="callout">The rules are the work. The rest is just what the rules look like.</blockquote>
+    </template>
+
+    <template id="piece-2">
+      <h3>The autopilot has always been there. The pilot still matters.</h3>
+      <p>Autopilot has been a feature of commercial aviation since the 1930s. It handles altitude, speed, heading, fuel management, and it does all of it with far less error than a human would over a long flight. The mathematics are cleaner. The reactions are faster. It doesn't get tired at hour nine over the Atlantic.</p>
+      <p>And yet nobody is seriously proposing we remove the pilot.</p>
+      <p>Not because of sentiment, or regulation, or liability, though all of those play a role. Because there are situations autopilot was never designed for. Moments where the variables aren't in the dataset, where the right call requires reading something the instruments can't measure.</p>
+      <p class="break">That's where the human comes in. Not as a backup. As the point.</p>
+      <p>The US Airways flight that landed in the Hudson River in 2009 is the well-known example. The decision made in those 208 seconds, to ditch in the river instead of attempting either runway, wasn't derivable from the flight manual. It came from decades of accumulated judgment, from a felt sense of what the aircraft could and couldn't do in that moment.</p>
+      <p>AI is the autopilot of our era.</p>
+      <p>It is genuinely good at what it was built for: synthesis, pattern recognition, moving fast across large amounts of information, generating competent output in domains with clear rules. I use it constantly. It has made me faster and more thorough in ways that would have seemed unrealistic five years ago.</p>
+      <p>But design, at its most important, is not a domain with clear rules. It's a domain where you're often figuring out what the rules should be. And that requires something AI doesn't have: the ability to know what questions to ask before the data exists.</p>
+      <p>Designing for children is the clearest example I can give. You can't run a standard user research session on a six-year-old. The methods that work for adults fall apart. A child can't articulate why a red button feels more exciting than a blue one. They can barely articulate that they have a preference at all.</p>
+      <p class="break">What you're left with is observation, inference, informal testing, and judgment calls made on the fly.</p>
+      <p>You have to know what you're looking for in order to find it. AI can help you process what you find. It cannot help you know where to look.</p>
+      <p>The ceiling of AI-assisted design is set entirely by the designer directing it. Give an inexperienced designer an AI tool and you get faster mediocrity. Give a strong designer the same tool and you get leverage.</p>
+      <blockquote class="callout">The pilot still matters. Not despite autopilot. Because of it.</blockquote>
+    </template>
+
+    <template id="piece-3">
+      <h3>We stopped building cars and started polishing saddles.</h3>
+      <p>There's a difference between making something more convenient and making something more capable. The industry has spent the better part of a decade confusing the two.</p>
+      <p>Adding voice commands to a phone is a convenience upgrade. The task is identical. The time is roughly the same. The capability hasn't changed. You're still sending the same message to the same person, just without touching the screen. It's interesting. Genuinely useful in some contexts. But it isn't advancement in any meaningful sense of the word.</p>
+      <p class="break">Compare that to what happened when the steam engine replaced the horse.</p>
+      <p>A horse is limited. Limited in load, in speed, in distance, in what you can ask of it before it breaks down. The steam engine didn't make riding a horse more comfortable. It made the horse irrelevant. More distance, more load, more speed, less cruelty. A fundamental change in what was possible, not just how it felt to do the same thing.</p>
+      <p>That is a different category of change entirely.</p>
+      <p>What the industry tends to produce instead is plush carriages. Better interiors. Smoother rides. More opulent fittings for the horse to draw. Those aren't advancements. They're comfort upgrades dressed in the language of progress.</p>
+      <p>Look at cars. A vehicle made in 2013 and a vehicle made in 2020 are, by most measures, the same car. The specs are nearly identical. The mileage figures haven't moved much. The commercial says it louder every year, but it's essentially the same machine, refined. More comfortable. Quieter. Better screens.</p>
+      <p>Then the EV arrives.</p>
+      <p>That's a different conversation. Not a refinement of the combustion engine but a replacement of the premise. The powertrain, the maintenance model, the relationship between the vehicle and infrastructure. All of it changes.</p>
+      <p class="break">That's the kind of shift that actually earns the word advancement.</p>
+      <p>The danger isn't that convenience upgrades exist. It's that we've started mistaking them for progress. We celebrate the voice command and forget we haven't built anything new.</p>
+      <blockquote class="callout">The question worth asking, in design and everywhere else, is whether you're changing what's possible or just changing how comfortable the existing thing feels.</blockquote>
+    </template>
+
+    <template id="piece-4">
+      <h3>Simple for who?</h3>
+      <p>We've been told, as designers, to keep it simple. It's practically a commandment. Clean interfaces. Less clutter. Remove what doesn't need to be there. And in many cases, that's correct advice.</p>
+      <p>But here's the question nobody asks often enough.</p>
+      <p class="break">Simple for who, exactly?</p>
+      <p>Take a clock. Remove the minute markers and it still works. You can glance at it and make a reasonable guess at the time. Take it further. Remove the hour markers too, leave only the twelve o'clock position, and now the clock looks significantly simpler. Cleaner. More minimal. And it has gotten substantially worse at the one thing it exists to do.</p>
+      <p>That's not simplicity. That's subtraction without judgment.</p>
+      <p>There's a difference between reducing information overload and removing information someone needs to make a decision. Progressive disclosure is a real and useful tool. But the key word is right. Right for whom, at what moment, trying to do what.</p>
+      <p>A C-suite executive looking at a dashboard wants to know how the week went. Total deliveries. Current rate. High-level trajectory. Give them granular task-level data and you haven't simplified their experience. You've complicated it, because now they have to filter through information that's irrelevant to any decision they're actually trying to make.</p>
+      <p class="break">You've given them a new problem: learning a tool they never needed.</p>
+      <p>The project manager on the ground is a different person entirely. They need to know how many active drivers are on the road right now. Not how many deliveries were made in the last three weeks. What's simple for the executive is useless for them. What's essential for them would bury the executive.</p>
+      <p>Both of them will use the word "simple" when they describe what they want. They mean completely different things.</p>
+      <p>A blank page feels simple. It also feels, for a lot of people, completely paralysing. There's nothing to orient against, no starting point, no indication of what's possible. A more structured interface would actually be easier to use, because it gives you something to react to.</p>
+      <p>Simple for a music listener is four buttons. Simple for a music producer is a soundboard with hundreds of configurations, because that's what the job requires. The interface that served one would be a prison for the other.</p>
+      <blockquote class="callout">Simplicity isn't a value. It's a context.</blockquote>
+      <p>Before you strip anything away, the question isn't whether it's too much. The question is too much for who, trying to do what, and what do they lose if it's gone.</p>
+    </template>
+
+    <template id="piece-5">
+      <h3>Handoff is not a moment. It's a process.</h3>
+      <p>There's a version of events that plays out in design teams everywhere. The work gets done. The presentation lands well. The room is energised. And then the questions start.</p>
+      <p>"We're calling a specific API for authentication at that point. The animation you've designed won't work in that window."</p>
+      <p>"That interaction is possible, but the framework handles it differently."</p>
+      <p>"This component would need to be built from scratch. That's six weeks."</p>
+      <p>Each answer is fine on its own. You adjust, move on. But by the time you've moved on from twenty or thirty of those adjustments, what you're looking at in staging isn't what you designed. It's a negotiated version of it, shaped by constraints that were always there and never surfaced early enough.</p>
+      <p class="break">This is the handoff problem. And it's almost never about the handoff itself.</p>
+      <p>The real problem starts at the beginning, when designers go into isolation to do the work. The production team doesn't know what's coming. When the design lands in their inbox, they're encountering it for the first time, and all their constraints come out as questions after the fact.</p>
+      <p>Design is the making of rules. And when you're making rules, you need to involve the people who will implement them as early as possible.</p>
+      <p>An architect who doesn't know the available materials can't write accurate specifications. If the only blocks on site are three inches wide, and your drawing calls for a curve that requires one-inch precision, the curve doesn't get built. That's not a construction problem. It was always a design problem. It just waited until the worst possible moment to surface.</p>
+      <p class="break">Before the work starts, sit with the production team.</p>
+      <p>Understand the tool stack. Know what the framework handles natively and what has to be custom built. You don't need to understand every technical decision in depth. You need enough working knowledge to know whether what you're about to design is achievable with what's available.</p>
+      <p>Then keep them involved as the work develops. A cold handoff at the first visual stage, while it's rough, unfinished, and clearly a work in progress, costs almost nothing. What it does is let the development team start predicting. Start flagging. Start contributing their own knowledge to the shape of the work before it's too late to change anything.</p>
+      <blockquote class="callout">By the time the final handoff happens, it shouldn't feel like a handoff at all.</blockquote>
+      <p>It should feel like a confirmation of things already understood. Fewer surprises. Fewer flags in QA. Less of that particular kind of disappointment, the one where you see the work in staging and feel the gap between what you designed and what got built, and you're not sure whose fault it is.</p>
+      <p class="break">It isn't about fault. It's about when the conversation happened.</p>
+    </template>
+
+    <template id="piece-6">
+      <h3>A design system is a contract, not a component library.</h3>
+      <p>When most teams talk about a design system, they're talking about a library. A set of reusable components, documented and organised, ready to be pulled into a design file or a codebase. That's part of it. But if that's the whole definition, something important is being missed.</p>
+      <blockquote class="callout">A design system is a contract. It's an agreement between the design team and everyone else involved in building the product.</blockquote>
+      <p>It says: this is how this product behaves. These are the rules. This is why those rules exist, and this is what happens when you follow them consistently.</p>
+      <p>The component library is just the written form of that agreement.</p>
+      <p>To understand what a real design system does, it helps to look at one that has nothing to do with screens. When an architect hands over drawings for a building, they're handing over a design system. Every decision about columns, windows, doors, and materials has been made and documented. The structural engineer picks it up and understands it. The M&amp;E team picks it up and understands it. The production team on site knows what's expected of them before the first block is laid.</p>
+      <p>When something can't be built exactly as drawn, the solution doesn't require starting from scratch. You pull from what the system already defines. Different window size, same window. The building still comes out looking like itself.</p>
+      <p class="break">Walk through the historic centre of Paris. Look at the buildings in Prague.</p>
+      <p>They were designed by different hands, built in different decades, occupied by different people for different purposes. And they look like they were conceived by the same mind. Not because of a mood board or a style guide. Because the rules were that well defined and that consistently applied.</p>
+      <p>That's what a mature design system does.</p>
+      <p>Getting there takes discipline at the start. Building a design system without a clear picture of what the final product should feel like is a difficult journey. A better path is to design some of the major screens first. Rough, exploratory, good enough to reveal the patterns. Then use those to define the system. Let the design inform the system, not the other way around.</p>
+      <p>The system lives in two places: in the design file and in the codebase. Both of them. If those two fall out of sync, the contract breaks. It might be something small. A caret swapped for a triangle, a radius value that drifted by two pixels. Nobody can say exactly what's wrong, but something feels off.</p>
+      <p class="break">That feeling is the cost of a broken system.</p>
+      <p>Maintaining it is genuinely hard. It requires the right tooling, a clear owner, and enough communication between design and engineering that a change in one place reflects immediately in the other. When it works, new features get built faster, QA cycles get shorter, and designers stop making decisions they've already made.</p>
+      <p>The system becomes the shared language of the team. And when everyone is speaking the same language, the work shows it.</p>
+    </template>
+  </section>
+
+  <!-- ============ SECTION 6: GET IN TOUCH ============ -->
+  <section class="section" id="contact">
+    <div class="contact-grid">
+      <div class="contact-main">
+        <p class="eyebrow reveal">Get in Touch</p>
+        <h2 class="contact-title">Let's work together.</h2>
+        <p class="contact-sub reveal">Reach out and let's figure out what's possible.</p>
+        <a class="contact-link reveal" href="mailto:collinsnwaoyo@gmail.com">collinsnwaoyo@gmail.com</a>
+      </div>
+      <aside class="contact-aside reveal">
+        <p>Currently available for select projects.</p>
+        <p>Open to remote collaboration.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 7: FOOTER ============ -->
+  <footer class="footer">
+    <span class="footer-name">Collins Nwaoyo</span>
+    <span id="year"></span>
+  </footer>
+</main>
+
+<!-- Writing modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Think piece">
+    <button class="modal-close" id="modal-close" aria-label="Close">&#10005;</button>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- Project modal -->
+<div class="modal-overlay" id="project-overlay">
+  <div class="modal project-modal" role="dialog" aria-modal="true" aria-label="Project">
+    <button class="modal-close" id="project-close" aria-label="Close">&#10005;</button>
+    <h3 id="project-title"></h3>
+    <p class="project-tag" id="project-tag"></p>
+    <div class="project-meta-row">
+      <div class="project-meta-item">
+        <span class="project-meta-label">Industry</span>
+        <span class="project-meta-value" id="project-industry"></span>
+      </div>
+      <div class="project-meta-item">
+        <span class="project-meta-label">Role</span>
+        <span class="project-meta-value" id="project-role"></span>
+      </div>
+      <div class="project-meta-item" id="project-live-item" hidden>
+        <span class="project-meta-label">Live</span>
+        <a class="project-meta-value" id="project-live-link" href="#" target="_blank" rel="noopener noreferrer">View live &#8594;</a>
+      </div>
+    </div>
+    <div class="project-body" id="project-body"></div>
+  </div>
+</div>
+
+<!-- ============ Project case study templates ============ -->
+
+<template id="proj-financial-reporting">
+  <h2>Context</h2>
+  <p>A fintech company had been building its financial reporting infrastructure for years. Multiple teams (finance, data, and product) were all using the same system but asking different questions of it. Reports were being generated. Nobody agreed on what they meant.</p>
+  <h2>Problem</h2>
+  <p>When I came in, the brief was to redesign the reporting interface. It took about a week of conversations before it became clear that the interface wasn't the problem.</p>
+  <blockquote class="callout">The problem was not the system, but the lack of a shared definition of success.</blockquote>
+  <p>Finance wanted variance against budget. Data wanted pipeline accuracy. Product wanted user engagement signals. All valid. All incompatible as-is. This isn't a data problem or a UX problem. It's an alignment problem, and alignment problems don't get solved by redesigning the interface.</p>
+  <img class="project-screen" src="assets/projects/financial-reporting/screen-1.png" alt="Multi-team alignment problem: each team measuring success differently">
+  <h2>Discovery</h2>
+  <p>We ran structured interviews across all three teams. The sessions were revealing not because of what people said they needed, but because of what they couldn't agree on when asked the same question. "What does a good week look like?" gave us six different answers from six people in the same organisation.</p>
+  <p>We mapped those answers against the data that already existed in the system, and found significant overlap. The problem wasn't missing data. It was that nobody had agreed on what to surface first, or why.</p>
+  <img class="project-screen" src="assets/projects/financial-reporting/screen-2.png" alt="Current state: fragmented Excel sheets across teams">
+  <h2>System Mapping</h2>
+  <p>We built a service map of the full reporting landscape: how data moved from source systems into dashboards, where interpretation happened, and where decisions were made. The map made visible what everyone had felt but never articulated: that the same underlying data was being interpreted in at least four different ways before it reached anyone who could act on it.</p>
+  <img class="project-screen" src="assets/projects/financial-reporting/screen-3.png" alt="Decision framework quadrant mapping report types to teams">
+  <h2>Decision Framework</h2>
+  <p>Rather than designing the interface first, I designed a decision-making model. We defined, for each report type, three things: who needs it, what decision it enables, and what the minimum viable data set is. This framework became the filter for everything that followed. If a metric didn't map to a decision, it wasn't in the interface.</p>
+  <img class="project-screen" src="assets/projects/financial-reporting/screen-4.png" alt="New Reports UI in dark mode browser">
+  <h2>Solution</h2>
+  <p>The final system was built around three distinct views, each scoped to a user type. The finance view centred on variance and projection. The data view on pipeline health and anomaly detection. The product view on activation and retention signals. The underlying data was identical. The presentation, grouping, and default metrics were entirely different.</p>
+  <img class="project-screen" src="assets/projects/financial-reporting/screen-5.png" alt="Final Reports UI shown on laptop mockup">
+  <p>We introduced a shared glossary layer, visible within the interface, that defined every term in context. Not a separate documentation page. Inline, at the point of use, so that the definition was always attached to the number it described.</p>
+  <img class="project-screen" src="assets/projects/financial-reporting/screen-6.png" alt="Before and after comparison of the reporting interface">
+  <h2>Outcome</h2>
+  <p>Adoption was the metric that surprised me most. Reporting tools often struggle with uptake because they're treated as infrastructure: necessary but unloved. This one got used. The moment that confirmed it wasn't a usage number. It was when teams started referencing the framework in meetings (not the tool, the framework itself) to resolve disagreements about what a metric actually meant.</p>
+  <h2>My Role</h2>
+  <p>Product Designer: UX Strategy, Research, Interaction Design, Prototyping. Cross-functional team of 8.</p>
+</template>
+
+<template id="proj-rental-platform">
+  <h2>Context</h2>
+  <p>The Lagos rental market is broken in a specific way. Landlords distrust tenants. Tenants distrust agents. Agents distrust everyone. The result is a market that runs on WhatsApp threads, unverified photos, and cash paid upfront to people you've never met. We were building a platform to fix it.</p>
+  <h2>Problem</h2>
+  <p>Early research surfaced a supply problem we hadn't anticipated. The platform needed listings to be useful. But getting landlords to list (to photograph their property, describe it accurately, set a price) was a high-effort task that most would resist.</p>
+  <blockquote class="callout">The best person to list an apartment is the person already living in it.</blockquote>
+  <p>Current tenants know the apartment better than anyone. They know the noise level at 11pm, which tap runs slow, where the power fluctuates. If we could get outgoing tenants to list their own apartments before they left, we'd solve supply and quality at the same time.</p>
+  <img class="project-screen" src="assets/projects/rental-platform/screen-1.png" alt="Broken rental chain diagram showing distrust between landlords, agents, and tenants">
+  <h2>Strategy</h2>
+  <p>We designed two parallel flows: one for tenants listing on behalf of landlords (with built-in verification and incentive), and one for prospective tenants browsing and applying. The listing flow was built to feel less like a form and more like a conversation: guided steps, voice-to-text descriptions, in-app photography guidance.</p>
+  <img class="project-screen" src="assets/projects/rental-platform/screen-2.png" alt="Four Moves strategy map for the platform">
+  <h2>Experience Flow</h2>
+  <p>The renter journey was designed around progressive trust. You don't show all your documents upfront. You express interest, establish intent, then share verification in stages, the same way a human relationship would develop. Landlords see a trust score, not a stack of files.</p>
+  <img class="project-screen" src="assets/projects/rental-platform/screen-3.png" alt="Three Journeys experience flow for lister, renter, and landlord">
+  <img class="project-screen" src="assets/projects/rental-platform/screen-4.png" alt="Lister and tenant landing page design">
+  <h2>Outcome</h2>
+  <p>The tenant-led listing model reduced average listing completion time by more than half compared to landlord-direct flows in testing. The trust score feature tested significantly better than document uploads as a first-contact signal. The platform launched in beta across two Lagos neighbourhoods.</p>
+  <img class="project-screen" src="assets/projects/rental-platform/screen-5.png" alt="Renter search results page for Yaba">
+  <img class="project-screen" src="assets/projects/rental-platform/screen-6.png" alt="Landlord landing page design">
+</template>
+
+<template id="proj-venture-identity">
+  <h2>Context</h2>
+  <p>AlphaGaps is a venture platform connecting early-stage founders with capital, mentorship, and operational support across Africa. The product existed and was working. The digital identity didn't reflect what the platform had become. They needed a brand and web presence that could carry the weight of that positioning.</p>
+  <h2>Problem</h2>
+  <p>The existing site communicated features. It listed what the platform offered (funding, network, support) without communicating why any of it mattered or who it was for. Founders visiting the site didn't feel seen. Investors visiting didn't feel confident.</p>
+  <blockquote class="callout">The problem was not information, the problem was narrative clarity.</blockquote>
+  <p>The platform had a strong story. It just hadn't been designed as one.</p>
+  <h2>Strategy</h2>
+  <p>We began with positioning workshops: not brand exercises, but business strategy conversations. Who are we competing with? Where do we win? What do the founders we've backed say about us when we're not in the room? Those answers became the foundation of the narrative, and the narrative became the foundation of everything visual.</p>
+  <img class="project-screen" src="assets/projects/venture-identity/screen-1.png" alt="Brand strategy: three positioning principles">
+  <h2>Brand Identity</h2>
+  <p>The identity needed to feel rigorous without being cold. African in origin without being decorative. Contemporary without chasing trends. We built a typographic system anchored by a display face with structural confidence, balanced by a utilitarian body face. The colour palette was drawn from materials and earth tones: grounded, not aspirational in the hollow sense.</p>
+  <img class="project-screen" src="assets/projects/venture-identity/screen-2.png" alt="Brand identity: logo, typography, and colour system">
+  <h2>Information Architecture</h2>
+  <p>The site was restructured around three audiences with distinct needs: founders at discovery stage, founders in the program, and investors evaluating the portfolio. Each path through the site was designed to serve a different intent. The homepage doesn't try to speak to all three equally. It speaks to the founder first, then creates clear doors for the others.</p>
+  <img class="project-screen" src="assets/projects/venture-identity/screen-3.png" alt="AlphaGaps homepage">
+  <h2>Outcome</h2>
+  <p>The platform launched at <strong>alphagaps.com</strong>. Inbound inquiry quality improved notably in the months after launch: fewer mis-targeted applications, more conversation-ready leads from both founders and capital partners. The identity has since been applied across pitch decks, programme materials, and event presence.</p>
+  <img class="project-screen" src="assets/projects/venture-identity/screen-4.png" alt="AlphaGaps team page">
+</template>
+
+<template id="proj-biblematch">
+  <h2>Context</h2>
+  <p>BibleMatch is a faith-based trivia card game designed for children aged 6 to 12. The brief was to create the character universe, brand identity, and print-ready materials for a full product launch. The game mechanic was already designed. Everything visual needed to be built from zero.</p>
+  <h2>Problem</h2>
+  <p>The core creative tension was holding two things at once: the game needed to be genuinely fun (competitive, energetic, engaging in the way any kids game must be) while also carrying the weight of its subject matter with appropriate care.</p>
+  <blockquote class="callout">The design had to carry the weight of the message without making the message feel heavy.</blockquote>
+  <p>Faith content for children often falls into one of two failure modes: it's either too solemn (and kids disengage) or too casual (and parents don't trust it). The brief required both groups to feel confident.</p>
+  <h2>Approach</h2>
+  <p>We started with the characters, not the logo. The theory was that if the characters were right, genuinely loveable and visually distinct, everything else would have something to anchor to. We developed six characters, each representing a different play style and personality archetype, drawn from both contemporary illustration and traditional African visual language.</p>
+  <h2>Character Design &amp; Illustration</h2>
+  <p>Each character went through three rounds of iteration: rough sketches to establish proportion and personality, refined linework to test distinctiveness at small scale, and final colour treatment to ensure the set worked cohesively while each character remained immediately identifiable. The final lineup was tested with children in a structured play session before approval.</p>
+  <img class="project-screen" src="assets/projects/biblematch/screen-5.png" alt="BibleMatch character illustration set">
+  <h2>Brand Identity</h2>
+  <p>The wordmark was built around letterforms with rounded, friendly geometry: playful without being childish. The colour palette was bold without being chaotic: four primary colours across the character set, with secondary palette rules governing how they appeared in combination. The system was designed to extend across physical and digital formats without degradation.</p>
+  <img class="project-screen" src="assets/projects/biblematch/screen-2.png" alt="BibleMatch cards in motion, hero shot">
+  <h2>Print</h2>
+  <p>The card system required careful attention to hierarchy at a small scale: question text, answer text, difficulty indicator, and character affiliation all had to be readable under game conditions (kids moving fast, poor lighting, hands full). We ran physical print proofs at three scales before locking the final specification.</p>
+  <img class="project-screen" src="assets/projects/biblematch/screen-1.png" alt="BibleMatch card stacks laid out on a table">
+  <img class="project-screen" src="assets/projects/biblematch/screen-3.png" alt="BibleMatch 1 box packaging design">
+  <img class="project-screen" src="assets/projects/biblematch/screen-4.png" alt="BibleMatch 2 box packaging design">
+  <h2>Outcome</h2>
+  <p>BibleMatch launched with a full brand system, character set, card print files, packaging design, and brand guidelines. The game sold out its initial production run within the first two months. The character set has since been extended for digital application.</p>
+  <h2>My Role</h2>
+  <p>Brand Designer &amp; Illustrator: Character Design, Brand Identity, Illustration System, Print Production. Solo creative lead.</p>
+</template>
+
+<template id="proj-race-day">
+  <h2>Context</h2>
+  <p>A motorsport organisation running competitive race events across multiple circuits needed a digital product to support the full race day experience, from ticket purchase to live results. The events were already well-attended and operationally strong. The digital layer was fragmented: ticketing on one platform, results on another, communication via social media, nothing integrated.</p>
+  <h2>Problem</h2>
+  <p>The instinct was to build an app that "enhanced" the race day experience. Early research pushed back on that framing quickly.</p>
+  <blockquote class="callout">Race day is a live, high-energy experience. The design opportunity was to add value through well-timed digital touchpoints. Not to compete with the physical environment that already worked.</blockquote>
+  <p>The problem wasn't that digital was absent. It was that the moments where digital could genuinely help (before the event, between races, after the final lap) were underserved while the moments that didn't need it were being over-designed.</p>
+  <img class="project-screen" src="assets/projects/race-day/screen-1.png" alt="Unify, Engage, Reduce friction: three-column strategy framework">
+  <h2>Strategy</h2>
+  <p>We mapped the full event timeline into three phases: Before (ticket purchase, schedule preview, parking and logistics), During (between-race intervals: results, standings, paddock access), and After (full results, replay highlights, next event sign-up). Digital touchpoints were designed only for moments where attention was naturally available.</p>
+  <img class="project-screen" src="assets/projects/race-day/screen-2.png" alt="Before, During, After race day timeline" style="min-height: 0; height: auto;">
+  <h2>Experience Flow</h2>
+  <p>During the event, the critical constraint was that users were watching racing, not looking at their phones. Notifications were timed to natural pauses: between qualifying and the main race, after a competitor finished, when safety car periods extended wait times. The interface at those moments needed to be scannable in under five seconds and require no sustained attention.</p>
+  <img class="project-screen" src="assets/projects/race-day/screen-3.png" alt="User flow: Discover, Select, Buy, Attend, Follow up">
+  <h2>Solution</h2>
+  <p>The product launched as a lightweight web app (no install required) with three distinct modes: Pre-Event for logistics and schedule; Live for between-session results and standings; Post-Event for full results and next-event registration. Each mode had a distinct visual treatment so users knew instantly which context they were in.</p>
+  <img class="project-screen" src="assets/projects/race-day/screen-4.png" alt="Finding race, At race, After race: three-section app showcase">
+  <h2>Outcome</h2>
+  <p>80% of attendees at the first event with the live product engaged with the between-race results flow. Post-event sign-up rates for the next event increased by 34% compared to the previous year's manual process. The organisation adopted the platform as their primary race day communication layer.</p>
+  <h2>What I'd do differently</h2>
+  <p>The pre-event logistics section was under-invested. Parking and circuit navigation are high-anxiety moments for first-time attendees, and we treated them as functional rather than experiential. A more considered approach to onboarding first-timers in the Before phase would have added meaningful value.</p>
+  <h2>My Role</h2>
+  <p>Product Designer: UX Strategy, Journey Mapping, Interaction Design, Prototyping. Worked with a development team of 3.</p>
+</template>
+
+<template id="proj-agency-rebrand">
+  <h2>Challenge</h2>
+  <p>A digital transformation consultancy had built a strong delivery reputation over seven years. Their visual identity hadn't kept up. They were positioning for a move into AI-led transformation services, and the existing brand (a generic wordmark, stock imagery, no coherent system) was actively working against that positioning in new business conversations.</p>
+  <h2>Discovery</h2>
+  <p>We audited the existing brand against five recent new business pitches. In four of them, the prospective client had commented on the brand before the agency had even presented the work. Not positively. The brief became: not a refresh. A complete rebuild, grounded in what the agency actually did and where it was heading.</p>
+  <img class="project-screen" src="assets/projects/agency-rebrand/screen-1.png" alt="steer73 wordmark">
+  <h2>Typography</h2>
+  <p>We selected a paired type system: a geometric sans-serif with high structural legibility for display use, paired with a contemporary humanist face for body text. The display face carries the brand's forward-looking character. The body face keeps it readable and grounded across long-form content: proposals, reports, case studies.</p>
+  <img class="project-screen" src="assets/projects/agency-rebrand/screen-9.png" alt="Typography system: type scale, weights, and usage guidelines">
+  <h2>Colour</h2>
+  <p>The palette was built on contrast rather than harmony. A near-black base with a single high-chroma accent, used sparingly, and a structured range of neutrals for supporting roles. The restriction was deliberate: agencies that try to own too many colours end up owning none of them.</p>
+  <img class="project-screen" src="assets/projects/agency-rebrand/screen-10.png" alt="Colour system: brand palette, neutrals, section backgrounds, and text colour rules">
+  <h2>Custom Mockup System</h2>
+  <p>A major requirement was a flexible mockup system the agency could use internally to present client work without violating NDAs. We built a set of branded device frames and scene compositions in Figma (laptop, tablet, phone, and multi-device) styled consistently with the new identity and usable without a designer.</p>
+  <div class="screen-row">
+    <img class="project-screen" src="assets/projects/agency-rebrand/screen-6.png" alt="Office management dashboard on Dell monitor">
+    <img class="project-screen" src="assets/projects/agency-rebrand/screen-7.png" alt="Food delivery app on phones">
+    <img class="project-screen" src="assets/projects/agency-rebrand/screen-8.png" alt="Logistics dark dashboard on iMac">
+  </div>
+  <img class="project-screen" src="assets/projects/agency-rebrand/screen-4.png" alt="Client app mockups on mobile">
+  <h2>Outcome</h2>
+  <p>The agency used the new brand in their next three pitches. Two converted. They've since applied the identity across their website, pitch decks, and social presence. The brand guidelines document is maintained and updated by their internal team.</p>
+  <img class="project-screen" src="assets/projects/agency-rebrand/screen-2.png" alt="LinkedIn company profile with brand applied">
+  <img class="project-screen" src="assets/projects/agency-rebrand/screen-3.png" alt="Website on phone and tablet">
+  <h2>What I'd do differently</h2>
+  <p>The website structure was scoped late and suffered for it. We had the identity locked before we'd thought carefully about information architecture, which meant some decisions about visual hierarchy on the site were made reactively. A better sequence would have been IA first, then identity applied to it.</p>
+</template>
+
+<template id="proj-employee-relocation">
+  <h2>Context</h2>
+  <p>A logistics and HR technology company offered employee relocation services to enterprise clients. The relocation process (moving an employee from one country or city to another) involved housing, travel, legal documentation, school search, cultural orientation, and ongoing support. It was being managed across spreadsheets, email threads, and phone calls.</p>
+  <h2>Problem</h2>
+  <blockquote class="callout">Relocation is a guided journey, not a set of isolated tasks.</blockquote>
+  <p>The existing tools treated it as isolated tasks. The employee had no single view of where they were in the process or what came next. The operations team had no consolidated view of all active relocations or which ones needed attention. Everything lived in different places, and the cognitive overhead of managing the gaps was being absorbed by humans who should have been providing judgment, not chasing status updates.</p>
+  <blockquote class="callout">The information existed. The tasks were defined. The problem was that nothing connected them into a coherent, visible progression.</blockquote>
+  <img class="project-screen" src="assets/projects/employee-relocation/screen-1.png" alt="Current state: calls, emails, spreadsheets, and external tools all disconnected">
+  <h2>Strategy</h2>
+  <p>We defined the product as two surfaces with a shared data layer: an employee-facing app that functioned as a guided journey with clearly sequenced phases, and an operations platform that gave the internal team a consolidated view across all active cases with smart flagging for items requiring action.</p>
+  <img class="project-screen" src="assets/projects/employee-relocation/screen-2.png" alt="Employee journey flow: Onboarding through Housing, Communication, and Completion" style="max-height: 220px; object-fit: contain; background: transparent;">
+  <h2>Experience Flow</h2>
+  <p>The employee journey was structured into five phases: Pre-Move (documentation and eligibility), Travel (logistics and accommodation confirmation), Arrival (orientation, local setup), Settlement (school, banking, registration), and Ongoing Support (open-ended, asynchronous). Each phase had a clear entry and exit state so the employee always knew what was complete and what was next.</p>
+  <h2>Core Features</h2>
+  <p><strong>Itinerary:</strong> A single chronological view of every confirmed commitment (flights, accommodation check-in, appointment times) pulled from the operations team's scheduling without duplication of effort.</p>
+  <p><strong>Housing:</strong> Curated shortlist of pre-vetted options with photos, distances, and virtual tour links. The employee can mark preferences; the operations team sees them in real time.</p>
+  <p><strong>Communication Layer:</strong> In-app messaging between employee and assigned relocation coordinator, replacing email threads. All context is visible in one place, and the history travels with the case.</p>
+  <p><strong>Operations Platform:</strong> Case management dashboard with status tracking, automated reminders for action items, and a flagging system that surfaces cases requiring human attention without requiring the team to check everything manually.</p>
+  <img class="project-screen" src="assets/projects/employee-relocation/screen-3.png" alt="Active assignments dashboard showing 61 open cases">
+  <img class="project-screen" src="assets/projects/employee-relocation/screen-4.png" alt="Admin closed assignments dashboard showing 390 completed cases">
+  <img class="project-screen" src="assets/projects/employee-relocation/screen-5.png" alt="Mobile app: chat, dashboard, and housing viewing screens">
+  <h2>Outcome</h2>
+  <p>The pilot with three enterprise clients reduced average coordinator time-per-case by 40%. Employee satisfaction scores for the relocation process increased across all three clients in the first cycle. The operations team described the case management view as "the first time we've been able to see everything without asking for it."</p>
+</template>
+
+<template id="proj-ai-workbench">
+  <h2>Context</h2>
+  <p>A digital product agency was running AI-augmented discovery and requirements processes across client engagements. The workflow was powerful but ad hoc: each team member was using AI tools differently, synthesising outputs in different formats, and producing requirements documentation that wasn't consistent enough to hand off cleanly to engineering or to present confidently to clients.</p>
+  <h2>Problem</h2>
+  <p>The agency needed a structured internal tool that would bring consistency to how AI was used in the requirements phase, not to remove judgment from the process, but to make the points where human judgment was required explicit and repeatable.</p>
+  <blockquote class="callout">The design insight was not about speed. It was about where human judgment actually needs to be, and where it does not.</blockquote>
+  <p>Most of the time spent on requirements was not being spent on the hard parts: the ambiguous tradeoffs, the scope decisions, the prioritisation calls. It was being spent on formatting, restructuring, and searching for prior art. Those were the parts AI could absorb. The judgment parts needed to remain with the person.</p>
+  <img class="project-screen" src="assets/projects/ai-workbench/screen-1.png" alt="AI Workbench: project overview and requirements dashboard">
+  <img class="project-screen" src="assets/projects/ai-workbench/screen-3.png" alt="Business challenges view with contextual AI panel">
+  <h2>Strategy</h2>
+  <p>We mapped the existing requirements workflow in detail across six recent projects, identifying where AI was adding genuine value versus where it was being used to fill gaps that shouldn't exist. The result was a clear process model: what gets automated, what gets AI-assisted with human review, and what stays entirely human.</p>
+  <img class="project-screen" src="assets/projects/ai-workbench/screen-2.png" alt="AI analysis and insight panel">
+  <h2>Experience Flow</h2>
+  <p>The workbench was structured around five stages: Brief Intake (structured input form that conditions the AI output), Initial Synthesis (AI-generated first pass with explicit confidence indicators), Review Layer (structured human annotation interface), Requirements Draft (co-authored output), and Export (formatted for engineering handoff or client presentation).</p>
+  <img class="project-screen" src="assets/projects/ai-workbench/screen-4.png" alt="Product requirements: epics, features, and user stories">
+  <p>Each stage had a defined entry state, a clear action for the user, and a visible output. The interface was designed to make the current stage obvious and the next step unambiguous. The workflow had to be fast to learn because different team members were entering at different points on different projects.</p>
+  <img class="project-screen" src="assets/projects/ai-workbench/screen-5.png" alt="Estimation and budgeting view">
+  <img class="project-screen" src="assets/projects/ai-workbench/screen-6.png" alt="Publish and export stage">
+  <h2>Outcome</h2>
+  <p>Average time from brief to draft requirements dropped from 3 or 4 days to under 8 hours across the first month of use. Output consistency improved measurably: peer review flagged fewer structural issues per document. The agency adopted the workbench as their standard process across all new client engagements.</p>
+  <h2>My Role</h2>
+  <p>Product Designer: UX Strategy, Workflow Design, Interaction Design, Prototyping. Collaborated with the agency's engineering lead and two senior consultants.</p>
+</template>
+
+<template id="proj-b2b-verification">
+  <h2>Challenge</h2>
+  <p>A B2B fintech platform required business owners to complete a KYB (Know Your Business) verification process before accessing financial services. Completion rates were at 39%. Support tickets related to verification were the highest-volume category. The team had iterated on the form multiple times without meaningful improvement.</p>
+  <img class="project-screen" src="assets/projects/b2b-verification/screen-6.png" alt="Business details verification form on mobile">
+  <h2>Discovery</h2>
+  <p>I used Claude to accelerate synthesis across 120 support ticket transcripts and 14 user interviews conducted over the previous quarter. The AI-assisted analysis surfaced pattern clusters faster than manual coding would have allowed, which meant more time could be spent interrogating the findings rather than finding them.</p>
+  <img class="project-screen" src="assets/projects/b2b-verification/screen-3.png" alt="Research synthesis report on desktop monitor">
+  <h2>Research Findings</h2>
+  <p>Five themes emerged consistently: users didn't understand why specific documents were required; there was no visible progress across sessions so returning felt like starting over; error messages were diagnostic rather than instructive; the process communicated nothing about time investment; and there was no recovery path when a document was rejected.</p>
+  <img class="project-screen" src="assets/projects/b2b-verification/screen-4.png" alt="Five research theme cards with key insight">
+  <blockquote class="callout">Business owners abandon verification not because the requirements are too demanding, but because the experience communicates nothing about why the requirements exist, how long the process takes, or what to do when something goes wrong.</blockquote>
+  <h2>Design Decisions</h2>
+  <p><strong>Contextual rationale:</strong> Every document request now carries a one-sentence explanation of why it's needed and how it's used. Not in a help article. Inline, adjacent to the input field.</p>
+  <img class="project-screen" src="assets/projects/b2b-verification/screen-5.png" alt="Account creation step 1: business name, email, and type">
+  <p><strong>Persistent progress:</strong> A session-persistent progress indicator shows completed steps across visits. The user sees exactly where they left off, not the beginning of the flow.</p>
+  <p><strong>Time estimate:</strong> The first screen of the verification flow now shows a document checklist and estimated completion time based on the user's business type. Most users need 12 to 15 minutes with their documents ready. Saying that upfront reduced abandonment in the first screen significantly.</p>
+  <p><strong>Instructive error states:</strong> Rejection messages were rewritten from system errors ("Document invalid") to instructive ones ("The document you uploaded is a scanned copy. We need the original PDF issued by the CAC."). Every error now includes a specific next action.</p>
+  <img class="project-screen" src="assets/projects/b2b-verification/screen-7.png" alt="Document upload component showing all six interaction states">
+  <p><strong>Recovery flow:</strong> A new guided recovery path for rejected submissions replaces the previous dead-end state. Users can see what was rejected, why, and what to submit instead without leaving the platform or contacting support.</p>
+  <img class="project-screen" src="assets/projects/b2b-verification/screen-8.png" alt="Documents submitted confirmation screen">
+  <h2>Outcome</h2>
+  <p>Verification completion rate: 39% → 54% in the 60 days post-launch. Support tickets for verification-related issues: -51%. Average completion time decreased by 22%. The recovery flow alone deflected an estimated 800 support contacts in the first month.</p>
+  <img class="project-screen" src="assets/projects/b2b-verification/screen-9.png" alt="Outcome metrics: completion rate, ticket reduction, and time saved">
+  <h2>Reflection</h2>
+  <p>The biggest lesson was about the limits of iterating on the form itself. The previous team had made the form shorter, clearer, and better-labeled. All correct calls. The problem was that the friction wasn't in the form. It was in the surrounding experience: the missing context, the invisible progress, the dead-end error states. Sometimes the thing that needs designing isn't the thing that's breaking.</p>
+</template>
+
+<template id="proj-design-system">
+  <h2>Problem</h2>
+  <p>A multi-brand software company had three distinct products sharing a single engineering team. Each product had drifted into its own visual dialect: different button radius values, inconsistent spacing scales, component implementations that solved the same problem in three different ways. Design was slow because decisions were being made repeatedly. Engineering was slower because components weren't reusable across codebases.</p>
+  <img class="project-screen" src="assets/projects/design-system/screen-1.png" alt="Repeated interface patterns across three client products: login, data table, document matching">
+  <h2>Architecture Challenge</h2>
+  <p>A traditional design system (one component set, one token structure) wouldn't work here. Each brand needed to look and feel distinct. But every divergence from a shared base was technical debt. The challenge was to build a system that enabled genuine brand differentiation at the surface while maintaining complete convergence at the structural level.</p>
+  <img class="project-screen" src="assets/projects/design-system/screen-2.png" alt="Token variable architecture: Primitives to Alias and Responsive to Mapped Collections">
+  <h2>Variable Architecture</h2>
+  <p>We built a three-layer token model.</p>
+  <p><strong>Layer 1: Primitives.</strong> The raw values. Every colour in the palette, every spacing value, every radius option. Named for what they are, not what they do. <code>blue-500</code>, not <code>primary</code>.</p>
+  <p><strong>Layer 2: Semantic tokens.</strong> Meaning applied to primitives. <code>color-action-primary</code> maps to <code>blue-500</code> in one brand and <code>green-600</code> in another. The semantic token is stable. What it resolves to changes per brand.</p>
+  <p><strong>Layer 3: Component tokens.</strong> Scoped to specific components. <code>button-background-primary</code> references <code>color-action-primary</code>, which references the appropriate primitive. The chain is explicit and auditable.</p>
+  <blockquote class="callout">The variable architecture is the design system. The components are just the most visible part of it.</blockquote>
+  <h2>Responsive Variables</h2>
+  <p>We extended the token model to handle responsive behaviour, not just breakpoints but contextual density. The same component could appear in a default, compact, and expanded state, each driven by a density modifier that remapped spacing and type tokens without changing component code.</p>
+  <h2>Component Build</h2>
+  <p>Components were built in Figma using variable modes (one per brand) and in code using CSS custom properties scoped per theme class. Design and engineering were genuinely in sync: changing a Figma variable and changing the corresponding CSS variable produced the same visual output. That parity was tested and enforced at every sprint.</p>
+  <img class="project-screen" src="assets/projects/design-system/screen-3.png" alt="Login component in light mode and dark mode side by side">
+  <h2>Outcome</h2>
+  <p>New feature development time decreased by approximately 35% in the first two quarters after adoption. Cross-brand inconsistency flags in QA dropped to near-zero. The system now governs all three products and has been extended to a fourth brand acquired after the initial build. Engineering described the token architecture as "the first time theming has felt like configuration rather than surgery."</p>
+  <img class="project-screen" src="assets/projects/design-system/screen-4.png" alt="Invoice match dashboard across three brands in light and dark mode">
+  <h2>What I'd do differently</h2>
+  <p>The documentation was an afterthought. We built an excellent system and then wrote the documentation in a sprint at the end, which meant it captured what the system was, not why the key decisions were made. Six months in, onboarding new engineers still required a conversation that the documentation should have made unnecessary. Documentation should be written as the decisions are being made, not after.</p>
+</template>
+
+<template id="proj-stradha">
+  <h2>The problem</h2>
+  <p>Restaurant reservations solve the wrong problem. Booking a table is easy. What's hard is everything between the booking and the moment food reaches you.</p>
+  <p>A table is reserved for 7:30. The guest walks in at 7:48. The kitchen guessed when to fire. Either the food has been sitting under a heat lamp or it gets rushed in the last two minutes. The guest waits. The kitchen scrambles. The restaurant loses table turns it can never get back.</p>
+  <p>The brief for Stradha started with a simpler ambition: what would it look like if a restaurant knew exactly when you were arriving, what you'd already ordered, and could have your meal ready in under 30 seconds of you sitting down?</p>
+  <p>The answer wasn't a smarter reservation system. It was an AI concierge that handles the entire ordering journey before you reach the door.</p>
+  <h2>Discovery</h2>
+  <p>Before any design work, I built a set of interview guides for the Stradha founder to run with restaurant owners and managers. The research was ad hoc rather than a formal programme: structured enough to surface consistent patterns, loose enough to follow where conversations went. The founder ran the sessions. I used GPT to synthesise the transcripts, clustering themes and pulling out recurring friction points. What would have taken two weeks of manual analysis came together in three days.</p>
+  <p>Four things came back clearly.</p>
+  <p>Kitchens fired orders reactively. There was no signal that let a kitchen start before a guest arrived. Every table began from zero regardless of how long the booking had been sitting in the system.</p>
+  <p>No-shows created dead time. Restaurants couldn't tell if a reserved guest was running late or not coming at all. Staff held tables and food and lost windows waiting on a call that often never came.</p>
+  <p>Dietary information arrived late or not at all. Servers found out about allergies at the table. The kitchen adapted on the fly. The risk was constant.</p>
+  <p>Guests had to do too much. Browsing a menu, flagging allergies, making selections, waiting to be seen: every step added friction to something that should be simple.</p>
+  <img class="project-screen" src="assets/projects/stradha/screen-1.png" alt="Stradha user journey wireflow showing the complete ordering path">
+  <h2>The reframe</h2>
+  <p>The reservation model puts all the burden on the guest to navigate the system. You pick a restaurant, pick a time, show up, wait to be seated, wait to order, wait for food.</p>
+  <p>Stradha's opportunity was to flip that. An AI that already knows your preferences and restrictions doesn't make you navigate a menu: it narrows the options to what's right for you before you ask. An AI that takes your order by voice doesn't make you tap through screens. And an AI connected to the restaurant's kitchen via GPS doesn't ask you to check in: it knows where you are and times your meal to the minute.</p>
+  <blockquote class="callout">The design problem wasn't how to build a better ordering app. It was how to make ordering feel like it had already been handled.</blockquote>
+  <img class="project-screen" src="assets/projects/stradha/screen-2.png" alt="Stradha onboarding: role selection for restaurant owner or customer">
+  <h2>Interaction model</h2>
+  <p>The golden path through Stradha is voice. You open the app and say what you want. "I'm craving Korean noodles." The AI responds with a shortlist based on proximity, your past preferences, and your dietary profile. If a noodle dish contains shrimp and you have a shrimp allergy, it doesn't appear. The AI filters before you see anything.</p>
+  <p>You can stay in voice the entire time. The AI talks back, confirms selections, asks about sides, tells you the estimated wait. Or you switch to chat and type. Or you tap options as the AI surfaces them on screen. All three paths resolve to the same place: a confirmed order, placed before you arrive.</p>
+  <p>Three interaction modes exist not to give users choices, but because context changes. Voice works when you're driving. Tap works when you're somewhere quiet. Chat works when you're in a meeting. The AI accommodates all three without you deciding which to use.</p>
+  <img class="project-screen" src="assets/projects/stradha/screen-4.png" alt="Stradha AI chat interface showing nearby restaurant options">
+  <h2>Design decisions</h2>
+  <p><strong>Dietary filtering as infrastructure.</strong> Dietary information isn't a filter you apply after searching. It's loaded into the AI's context the moment you open the app. Your profile holds restrictions and preferences. Every recommendation the AI makes is already filtered. You never see something you can't eat.</p>
+  <p><strong>Voice-first ordering flow.</strong> Early explorations treated voice as a mode layered onto a tap-based flow. This created two UX trees that diverged and converged in ways that confused testing participants. We restructured around voice as the primary path, with chat and tap as graceful fallbacks at each step, not separate flows.</p>
+  <p><strong>On-screen confirmations during voice.</strong> One friction point in voice ordering is confidence: you've said something and you're not certain the AI caught it correctly. We added lightweight visual confirmations that echo your choices as you make them. Even in a fully voice interaction, there's a glanceable record to verify against.</p>
+  <img class="project-screen" src="assets/projects/stradha/screen-3.png" alt="Stradha consumer app: restaurant discovery, ordering, and tracking screens">
+  <p><strong>The restaurant ETA dashboard.</strong> The restaurant side was a completely different design problem. Kitchen staff needed a real-time view of incoming orders grouped by arrival window, flagged by GPS proximity, and filterable by dietary requirements. The moment a customer confirms an order, it appears on the dashboard with a live countdown based on their location.</p>
+  <p><strong>Kitchen timing logic.</strong> The dashboard shows when to start each item, not just when the order arrived. If a customer is 12 minutes away and their dish takes 8 minutes, the dashboard flags the prep window: 4 minutes from now. If they're 3 minutes out, it flags immediately. Staff don't calculate. They act. When the guest walks in and sits down, the meal is already on its way to the table. Arrival to food in under 30 seconds is the experience Stradha is built around.</p>
+  <p><strong>Late arrival and no-show handling.</strong> If a customer doesn't arrive within a set window of their GPS-estimated time, the order flags automatically. Staff see three options: hold, cancel, or reassign. The kitchen has a decision path without needing a call.</p>
+  <img class="project-screen" src="assets/projects/stradha/screen-6.png" alt="Stradha restaurant orders dashboard on iPad">
+  <p><strong>The AI virtual waitress as the interface, not a feature.</strong> The AI isn't a screen inside the app: it's the entire interface. Every interaction is a conversation with the AI, whether it's surfacing restaurant options, answering questions about a dish, accommodating last-minute changes, or confirming the order. The design challenge was the edge cases: what the AI does when it doesn't know an answer, when a menu item goes out of stock mid-conversation, or when a question needs a human. We designed explicit fallback states for each.</p>
+  <p><strong>Notification architecture.</strong> Notification overload is an uninstall trigger. Rather than hiding preferences in settings, we built a notification centre into onboarding: users choose what they want to hear about during their first session, when engagement is highest.</p>
+  <img class="project-screen" src="assets/projects/stradha/screen-5.png" alt="Stradha cross-platform view: laptop dashboard and mobile ordering app">
+  <h2>Team and process</h2>
+  <p>For the latter phase of the project, I managed a cross-functional team: one engineer, one junior product designer, and a project manager. My role shifted from individual contributor to directing output, reviewing decisions, and keeping what we built aligned with the experience logic established in the earlier phases.</p>
+  <h2>Outcome</h2>
+  <p>Stradha is in active development. The complete design system, all screen states for both the customer app and the restaurant dashboard, onboarding flows, and acceptance criteria have been handed to the engineering team.</p>
+  <p>The experience we're building toward: a busy professional opens the app, says what they're craving, and by the time they sit down their food is already on its way to the table. No menus to navigate. No waiting to be seen. No friction.</p>
+  <h2>What I'd do differently</h2>
+  <p>Designing both sides of a two-sided platform sequentially creates dependency problems. Decisions made on the customer side had to be revisited when the restaurant dashboard revealed the data model didn't support them. An API-first approach (defining the contract between both sides before designing either) would have saved significant rework mid-project.</p>
+  <p>I also underestimated how much the restaurant operator's trust needed to be addressed in the design itself. Owners were open to the concept but uncertain about what happened when things went wrong: a cancelled order after the kitchen had started, a no-show, a dietary flag that came too late. We addressed these through the dashboard's handling states, but they surfaced through research rather than being scoped from the start. A dedicated failure-states workshop in the early design phase would have caught this sooner.</p>
+</template>
+
+<script>
+  /* ---------- Dark mode ---------- */
+  const toggle = document.getElementById('mode-toggle');
+  toggle.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    toggle.textContent = dark ? 'Light' : 'Dark';
+  });
+
+  /* ---------- Drifting line field ----------
+     Hairline grid lines drift continuously; cursor position
+     nudges drift direction/speed (directional, not following). */
+  const canvas = document.getElementById('field');
+  const ctx = canvas.getContext('2d');
+  let W, H, dpr;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.width = innerWidth * dpr;
+    H = canvas.height = innerHeight * dpr;
+    canvas.style.width = innerWidth + 'px';
+    canvas.style.height = innerHeight + 'px';
+  }
+  resize();
+  addEventListener('resize', resize);
+
+  // cursor influence: -1..1 on both axes, eased toward slowly
+  let targetX = 0, targetY = 0, curX = 0, curY = 0;
+  addEventListener('pointermove', e => {
+    targetX = (e.clientX / innerWidth) * 2 - 1;
+    targetY = (e.clientY / innerHeight) * 2 - 1;
+  });
+
+  const SPACING = 110; // logical px between lines
+  let offV = 0, offH = 0;
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function frame() {
+    curX += (targetX - curX) * 0.02;
+    curY += (targetY - curY) * 0.02;
+
+    // base drift + directional nudge from cursor
+    offV += (0.12 + curX * 0.18) * dpr;
+    offH += (0.09 + curY * 0.14) * dpr;
+
+    const step = SPACING * dpr;
+    const rgb = getComputedStyle(document.documentElement)
+      .getPropertyValue('--grid-line').trim();
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1;
+
+    // vertical lines drift horizontally
+    ctx.strokeStyle = `rgba(${rgb}, 0.055)`;
+    ctx.beginPath();
+    for (let x = ((offV % step) + step) % step - step; x < W + step; x += step) {
+      ctx.moveTo(x, 0); ctx.lineTo(x, H);
+    }
+    ctx.stroke();
+
+    // horizontal lines drift vertically, slightly fainter
+    ctx.strokeStyle = `rgba(${rgb}, 0.04)`;
+    ctx.beginPath();
+    for (let y = ((offH % step) + step) % step - step; y < H + step; y += step) {
+      ctx.moveTo(0, y); ctx.lineTo(W, y);
+    }
+    ctx.stroke();
+
+    if (!reduced) requestAnimationFrame(frame);
+  }
+  frame();
+
+  /* ---------- Scroll reveal ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- Featured work carousel ----------
+     Auto-pans left at a slow, readable pace. Pauses on hover or
+     while dragging; the track is duplicated once for a seamless loop. */
+  const carousel = document.getElementById('carousel');
+  const carTrack = document.getElementById('track');
+  carTrack.innerHTML += carTrack.innerHTML; // duplicate set for wraparound
+
+  let paused = false, dragging = false;
+  let loopWidth = 0;
+
+  function measureLoop() {
+    loopWidth = carTrack.scrollWidth / 2;
+  }
+  measureLoop();
+  addEventListener('resize', measureLoop);
+
+  carousel.addEventListener('mouseenter', () => paused = true);
+  carousel.addEventListener('mouseleave', () => { paused = false; });
+  carousel.addEventListener('touchstart', () => paused = true, { passive: true });
+  carousel.addEventListener('touchend', () => paused = false);
+
+  // grab-and-drag — only becomes a drag after 5px of movement,
+  // so plain clicks still reach the cards
+  let dragStartX = 0, dragStartScroll = 0, maybeDrag = false, dragPointerId = null;
+  carousel.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') return; // touch uses native scrolling
+    maybeDrag = true;
+    dragPointerId = e.pointerId;
+    dragStartX = e.clientX;
+    dragStartScroll = carousel.scrollLeft;
+  });
+  carousel.addEventListener('pointermove', e => {
+    if (!maybeDrag) return;
+    if (!dragging && Math.abs(e.clientX - dragStartX) > 5) {
+      dragging = true;
+      carousel.classList.add('dragging');
+      carousel.setPointerCapture(dragPointerId);
+    }
+    if (dragging) carousel.scrollLeft = dragStartScroll - (e.clientX - dragStartX);
+  });
+  ['pointerup', 'pointercancel'].forEach(ev => carousel.addEventListener(ev, () => {
+    maybeDrag = false;
+    dragging = false;
+    carousel.classList.remove('dragging');
+  }));
+
+  const PAN_SPEED = 30; // px per second
+  let lastT = performance.now();
+  function pan(now) {
+    const dt = (now - lastT) / 1000;
+    lastT = now;
+    if (!paused && !dragging && loopWidth > 0) {
+      carousel.scrollLeft += PAN_SPEED * dt;
+    }
+    // seamless wrap in both directions (drag can go backwards)
+    if (loopWidth > 0) {
+      if (carousel.scrollLeft >= loopWidth) carousel.scrollLeft -= loopWidth;
+      else if (carousel.scrollLeft <= 0 && dragging) carousel.scrollLeft += loopWidth;
+    }
+    requestAnimationFrame(pan);
+  }
+  if (!reduced) requestAnimationFrame(pan);
+
+  /* ---------- Footer year ---------- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- Micro-interactions ---------- */
+
+  // Wrap each word of an element's text in a span (preserves child
+  // elements like <em>), numbering them via --i for staggered delays.
+  function wrapWords(el, counter = { i: 0 }) {
+    [...el.childNodes].forEach(node => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(part); return; }
+          const s = document.createElement('span');
+          s.className = 'w';
+          s.style.setProperty('--i', counter.i++);
+          s.textContent = part;
+          frag.append(s);
+        });
+        node.replaceWith(frag);
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        wrapWords(node, counter);
+      }
+    });
+  }
+
+  // 1. Hero title staggered word reveal
+  const heroName = document.querySelector('.hero-name');
+  const heroCounter = { i: 0 };
+  heroName.querySelectorAll('.row > span').forEach(s => wrapWords(s, heroCounter));
+  heroName.classList.add('words-ready');
+
+  // 2 + 7. Word/char reveals triggered on scroll (reuse the reveal observer)
+  const summaryText = document.querySelector('.summary-text');
+  wrapWords(summaryText);
+  io.observe(summaryText);
+
+  const contactTitle = document.querySelector('.contact-title');
+  contactTitle.innerHTML = contactTitle.textContent.split('').map((c, i) =>
+    /\s/.test(c) ? c : `<span class="ch" style="--i:${i}">${c}</span>`
+  ).join('');
+  io.observe(contactTitle);
+
+  // 9. Universal section settle (hero excluded)
+  ['summary', 'work', 'skills', 'writing', 'contact'].forEach(id => {
+    const sec = document.getElementById(id);
+    sec.classList.add('sec-settle');
+    io.observe(sec);
+  });
+
+  // 3. Custom cursor — lerped follow, state swaps on hover targets
+  const cursorEl = document.getElementById('cursor');
+  if (matchMedia('(pointer: fine)').matches && !reduced) {
+    let cx = -100, cy = -100, mx = -100, my = -100;
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+    document.addEventListener('mouseover', e => {
+      cursorEl.classList.toggle('on-card', !!e.target.closest('.card'));
+      cursorEl.classList.toggle('on-link',
+        !e.target.closest('.card') && !!e.target.closest('a, button, .skill-tag'));
+    });
+    (function moveCursor() {
+      cx += (mx - cx) * 0.18;
+      cy += (my - cy) * 0.18;
+      cursorEl.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
+      requestAnimationFrame(moveCursor);
+    })();
+  }
+
+  // 7b. Contact link click flash before mailto opens
+  const contactLink = document.querySelector('.contact-link');
+  contactLink.addEventListener('click', e => {
+    e.preventDefault();
+    contactLink.classList.add('flash');
+    setTimeout(() => {
+      contactLink.classList.remove('flash');
+      window.location.href = contactLink.href;
+    }, 150);
+  });
+
+  // Shared overlay fade helpers
+  function fadeOutOverlay(overlay) {
+    overlay.classList.remove('visible');
+    setTimeout(() => { overlay.style.display = 'none'; }, 300);
+  }
+
+  // Writing modal — open from cards, close via X, overlay click, or Esc
+  function openModal(pieceId) {
+    const tpl = document.getElementById(pieceId);
+    const body = document.getElementById('modal-body');
+    const overlay = document.getElementById('modal-overlay');
+    if (!tpl || !body || !overlay) return;
+    body.innerHTML = '';
+    body.appendChild(tpl.content.cloneNode(true));
+    overlay.style.display = 'flex';
+    requestAnimationFrame(() => overlay.classList.add('visible'));
+  }
+  function closeModal() {
+    fadeOutOverlay(document.getElementById('modal-overlay'));
+  }
+
+  document.querySelectorAll('.wcard').forEach(card => {
+    card.addEventListener('click', () => openModal(card.dataset.piece));
+  });
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal-overlay').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+
+  // Project modal — metadata + case study body
+  const projectOverlay = document.getElementById('project-overlay');
+  const projectLiveItem = document.getElementById('project-live-item');
+  const projectLiveLink = document.getElementById('project-live-link');
+
+  function openProject(card) {
+    document.getElementById('project-title').textContent =
+      card.querySelector('.card-title').textContent;
+    document.getElementById('project-tag').textContent =
+      card.querySelector('.card-meta').textContent.trim();
+    document.getElementById('project-industry').textContent =
+      card.dataset.industry || '';
+    document.getElementById('project-role').textContent =
+      card.dataset.role || '';
+    if (card.dataset.url) {
+      projectLiveLink.href = card.dataset.url;
+      projectLiveItem.style.display = 'flex';
+    } else {
+      projectLiveItem.style.display = 'none';
+    }
+    const tpl = document.getElementById('proj-' + card.dataset.folder);
+    const body = document.getElementById('project-body');
+    if (body) {
+      body.innerHTML = '';
+      if (tpl) body.appendChild(tpl.content.cloneNode(true));
+    }
+    projectOverlay.style.display = 'flex';
+    requestAnimationFrame(() => projectOverlay.classList.add('visible'));
+  }
+  function closeProject() { fadeOutOverlay(projectOverlay); }
+
+  document.getElementById('project-close').addEventListener('click', closeProject);
+  projectOverlay.addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeProject();
+  });
+  // delegated so it covers the duplicated wraparound cards too
+  carTrack.addEventListener('click', e => {
+    const card = e.target.closest('.card');
+    if (card) openProject(card);
+  });
+
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeModal(); closeProject(); }
+  });
+
+  // 8. Scroll progress indicator + navbar fill on scroll
+  const progressEl = document.getElementById('progress');
+  const navEl = document.querySelector('.topbar');
+  let progressTick = false;
+  function paintProgress() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progressEl.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    navEl.classList.toggle('scrolled', window.scrollY > 80);
+    progressTick = false;
+  }
+  addEventListener('scroll', () => {
+    if (!progressTick) { progressTick = true; requestAnimationFrame(paintProgress); }
+  }, { passive: true });
+  paintProgress();
+</script>
+
+</body>
+</html>
