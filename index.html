@@ -972,6 +972,11 @@
     </div>
     <div class="carousel reveal" id="carousel">
       <div class="track" id="track">
+        <article class="card" data-folder="nestwell" data-industry="Proptech / AI" data-role="Product Designer &amp; Builder" data-url="https://nestwell-mocha.vercel.app">
+          <h3 class="card-title">Designing and Shipping a Rent Manager for Lagos Co-living, with AI as My Engineer</h3>
+          <div class="card-img"><img src="assets/projects/nestwell/cover.png" alt="Nestwell rent manager on desktop and phone"></div>
+          <p class="card-meta"><span>Proptech / AI</span></p>
+        </article>
         <article class="card" data-folder="financial-reporting" data-industry="Fintech" data-role="Product Designer">
           <h3 class="card-title">Designing a Scalable Financial Reporting System</h3>
           <div class="card-img"><img src="assets/projects/financial-reporting/cover.png" alt="Financial Reporting"></div>
@@ -1434,6 +1439,36 @@
   <p>Average time from brief to draft requirements dropped from 3 or 4 days to under 8 hours across the first month of use. Output consistency improved measurably: peer review flagged fewer structural issues per document. The agency adopted the workbench as their standard process across all new client engagements.</p>
   <h2>My Role</h2>
   <p>Product Designer: UX Strategy, Workflow Design, Interaction Design, Prototyping. Collaborated with the agency's engineering lead and two senior consultants.</p>
+</template>
+
+<template id="proj-nestwell">
+  <h2>Context</h2>
+  <p>A small co-living business in Lagos leases flats a year upfront, furnishes them, and lets them room by room, with power, internet and cleaning covered. Tenants move in and pay month to month. Four properties, eleven beds, and every one of them has its own due date, its own reminders and its own story about who has paid.</p>
+  <p>Most of that runs today on spreadsheets and WhatsApp threads. Nestwell is the tool I designed to run it, and then built and shipped myself, with Claude Code as my engineer.</p>
+  <img class="project-screen" src="assets/projects/nestwell/screen-1.png" alt="Nestwell welcome screen with a preview of today's rent status">
+  <h2>Problem</h2>
+  <p>An operator needs one answer every morning: who owes what, and what do I do about it today. Rent is due on each tenant's move-in day, there's a three-day grace period, a late fee after that, and reminders before, on and after the due date. Getting that right by hand across eleven beds is where money leaks.</p>
+  <blockquote class="callout">The design question wasn't how to show more data. It was how to make the one thing that needs doing today impossible to miss.</blockquote>
+  <h2>Approach</h2>
+  <p>I worked the way I would with an engineering team, with the AI in the engineer's seat. I wrote the product spec first: the business, the data model, the rules for due dates, grace and late fees, and a three-day build plan. I kept a rules file the AI followed every session and a build log after every session. Each feature was built in a small step, run, tested and committed before the next.</p>
+  <p>My job was the decisions and the checking: what the product does, how it should feel, and whether what came back was actually right. Some of the most important fixes came from that checking: demo data that only told the right story on one date, tooltips clipped by their cards, colours that failed contrast, and rents that didn't reflect how the business really makes money.</p>
+  <img class="project-screen" src="assets/projects/nestwell/screen-2.png" alt="Home dashboard: revenue chart, payments due, vacant beds, rent roll and a needs-attention list">
+  <h2>Key Decisions</h2>
+  <p><strong>Statuses are computed, never stored.</strong> Paid, due soon, overdue and on notice are worked out from payments, charges and dates every time, so they can't drift out of sync. Every change also writes to an append-only event log, so there's always an audit trail.</p>
+  <p><strong>Honest messaging.</strong> Reminders go out through WhatsApp click-to-chat links rather than an API. The app only claims what it can know (ready, opened, sent), never "delivered" or "read".</p>
+  <p><strong>People make the hard calls.</strong> The app flags a tenant for notice but never issues it on its own.</p>
+  <p><strong>Rent priced like a business.</strong> Rents come from a cost-plus model: the lease and agency fees, furnishing written off over three years, and the bills the business covers, priced for a 20% margin at 90% occupancy.</p>
+  <img class="project-screen" src="assets/projects/nestwell/screen-3.png" alt="Properties table with occupancy and rent roll">
+  <img class="project-screen" src="assets/projects/nestwell/screen-4.png" alt="Property view with rooms and a tenant's details open in a side drawer">
+  <h2>Design</h2>
+  <p>The interface went through five directions before it settled: a fintech style, a dark spreadsheet style, a black-and-white board, and finally a calm, light system in the spirit of the Stripe Dashboard. I wrote that last one as a design brief: tokens for colour, type, depth and motion, one component for each job, and colour used only where it means something, such as paid, due or overdue.</p>
+  <img class="project-screen" src="assets/projects/nestwell/screen-5.png" alt="Messages outbox grouped by day with type and status pills">
+  <img class="project-screen" src="assets/projects/nestwell/screen-6.png" alt="Home dashboard on a phone">
+  <h2>Outcome</h2>
+  <p>A working product on a public link, running on a real database, that anyone can click through. The demo data resets every night and is generated relative to today, so the story always holds: one tenant due today, one overdue with a late fee, one on notice, two empty beds. 79 automated tests cover the business rules, and every page scores 100 for accessibility in Lighthouse.</p>
+  <p><a href="https://nestwell-mocha.vercel.app" target="_blank" rel="noopener">Try the live demo</a> · <a href="https://github.com/collinsnwaoyo/nestwell" target="_blank" rel="noopener">Read the code and build log on GitHub</a></p>
+  <h2>My Role</h2>
+  <p>Product Designer and Builder: product strategy, specification, data and business rules, interaction and visual design, QA and deployment. Built with Claude Code (Next.js, Supabase, Vercel).</p>
 </template>
 
 <template id="proj-b2b-verification">
