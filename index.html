@@ -1017,11 +1017,6 @@
           <div class="card-img"><img src="assets/projects/ai-workbench/cover.png" alt="AI Workbench"></div>
           <p class="card-meta"><span>AI Tools</span></p>
         </article>
-        <article class="card" data-folder="b2b-verification" data-industry="Fintech" data-role="Product Designer">
-          <h3 class="card-title">Redesigning Business Verification for a B2B Fintech Platform</h3>
-          <div class="card-img"><img src="assets/projects/b2b-verification/cover.png" alt="B2B Verification"></div>
-          <p class="card-meta"><span>Fintech</span></p>
-        </article>
         <article class="card" data-folder="design-system" data-industry="SaaS" data-role="Design System Engineer">
           <h3 class="card-title">Building a Multi-Brand Design System</h3>
           <div class="card-img"><img src="assets/projects/design-system/cover.png" alt="Design System"></div>
@@ -1471,32 +1466,6 @@
   <p>Product Designer and Builder: product strategy, specification, data and business rules, interaction and visual design, QA and deployment. Built with Claude Code (Next.js, Supabase, Vercel).</p>
 </template>
 
-<template id="proj-b2b-verification">
-  <h2>Challenge</h2>
-  <p>A B2B fintech platform required business owners to complete a KYB (Know Your Business) verification process before accessing financial services. Completion rates were at 39%. Support tickets related to verification were the highest-volume category. The team had iterated on the form multiple times without meaningful improvement.</p>
-  <img class="project-screen" src="assets/projects/b2b-verification/screen-6.png" alt="Business details verification form on mobile">
-  <h2>Discovery</h2>
-  <p>I used Claude to accelerate synthesis across 120 support ticket transcripts and 14 user interviews conducted over the previous quarter. The AI-assisted analysis surfaced pattern clusters faster than manual coding would have allowed, which meant more time could be spent interrogating the findings rather than finding them.</p>
-  <img class="project-screen" src="assets/projects/b2b-verification/screen-3.png" alt="Research synthesis report on desktop monitor">
-  <h2>Research Findings</h2>
-  <p>Five themes emerged consistently: users didn't understand why specific documents were required; there was no visible progress across sessions so returning felt like starting over; error messages were diagnostic rather than instructive; the process communicated nothing about time investment; and there was no recovery path when a document was rejected.</p>
-  <img class="project-screen" src="assets/projects/b2b-verification/screen-4.png" alt="Five research theme cards with key insight">
-  <blockquote class="callout">Business owners abandon verification not because the requirements are too demanding, but because the experience communicates nothing about why the requirements exist, how long the process takes, or what to do when something goes wrong.</blockquote>
-  <h2>Design Decisions</h2>
-  <p><strong>Contextual rationale:</strong> Every document request now carries a one-sentence explanation of why it's needed and how it's used. Not in a help article. Inline, adjacent to the input field.</p>
-  <img class="project-screen" src="assets/projects/b2b-verification/screen-5.png" alt="Account creation step 1: business name, email, and type">
-  <p><strong>Persistent progress:</strong> A session-persistent progress indicator shows completed steps across visits. The user sees exactly where they left off, not the beginning of the flow.</p>
-  <p><strong>Time estimate:</strong> The first screen of the verification flow now shows a document checklist and estimated completion time based on the user's business type. Most users need 12 to 15 minutes with their documents ready. Saying that upfront reduced abandonment in the first screen significantly.</p>
-  <p><strong>Instructive error states:</strong> Rejection messages were rewritten from system errors ("Document invalid") to instructive ones ("The document you uploaded is a scanned copy. We need the original PDF issued by the CAC."). Every error now includes a specific next action.</p>
-  <img class="project-screen" src="assets/projects/b2b-verification/screen-7.png" alt="Document upload component showing all six interaction states">
-  <p><strong>Recovery flow:</strong> A new guided recovery path for rejected submissions replaces the previous dead-end state. Users can see what was rejected, why, and what to submit instead without leaving the platform or contacting support.</p>
-  <img class="project-screen" src="assets/projects/b2b-verification/screen-8.png" alt="Documents submitted confirmation screen">
-  <h2>Outcome</h2>
-  <p>Verification completion rate: 39% → 54% in the 60 days post-launch. Support tickets for verification-related issues: -51%. Average completion time decreased by 22%. The recovery flow alone deflected an estimated 800 support contacts in the first month.</p>
-  <img class="project-screen" src="assets/projects/b2b-verification/screen-9.png" alt="Outcome metrics: completion rate, ticket reduction, and time saved">
-  <h2>Reflection</h2>
-  <p>The biggest lesson was about the limits of iterating on the form itself. The previous team had made the form shorter, clearer, and better-labeled. All correct calls. The problem was that the friction wasn't in the form. It was in the surrounding experience: the missing context, the invisible progress, the dead-end error states. Sometimes the thing that needs designing isn't the thing that's breaking.</p>
-</template>
 
 <template id="proj-design-system">
   <h2>Problem</h2>
